@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Safe Space 💛</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background: #6c63ff;
+    color: white;
+    padding: 15px;
+  }
+
+  #start {
+    margin-top: 50px;
+  }
+
+  button {
+    padding: 10px 20px;
+    border: none;
+    background: #6c63ff;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+
+  #chatBox {
+    display: none;
+    max-width: 500px;
+    margin: 20px auto;
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+  }
+
+  #messages {
+    height: 300px;
+    overflow-y: auto;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+
+  .msg {
+    margin: 5px 0;
+  }
+
+  .you {
+    color: blue;
+  }
+
+  .other {
+    color: green;
+  }
+
+  input {
+    width: 70%;
+    padding: 10px;
+  }
+
+  footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: gray;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Safe Space 💛</h2>
+  <p>You are not alone</p>
+</header>
+
+<div id="start">
+  <p>Click below to talk to someone anonymously</p>
+  <button onclick="startChat()">Start Chat</button>
+</div>
+
+<div id="chatBox">
+  <div id="messages"></div>
+  <input id="inputMsg" placeholder="Type your message..." />
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<footer>
+  ⚠️ This is not professional help. If you're in danger, contact local emergency services.
+</footer>
+
+<script>
+  function startChat() {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("chatBox").style.display = "block";
+
+    addMessage("System", "You're now connected 💛");
+  }
+
+  function sendMessage() {
+    const input = document.getElementById("inputMsg");
+    const msg = input.value.trim();
+
+    if (msg === "") return;
+
+    addMessage("You", msg, "you");
+
+    // Fake response (demo only)
+    setTimeout(() => {
+      addMessage("Listener", getAutoReply(), "other");
+    }, 1000);
+
+    input.value = "";
+  }
+
+  function addMessage(sender, text, type="") {
+    const div = document.createElement("div");
+    div.classList.add("msg");
+    div.classList.add(type);
+    div.textContent = sender + ": " + text;
+
+    document.getElementById("messages").appendChild(div);
+    document.getElementById("messages").scrollTop = 9999;
+  }
+
+  function getAutoReply() {
+    const replies = [
+      "I'm here for you 💛",
+      "Do you want to talk more about it?",
+      "That sounds really tough.",
+      "You're not alone.",
+      "I hear you.",
+      "Take your time, I'm listening."
+    ];
+
+    return replies[Math.floor(Math.random() * replies.length)];
+  }
+</script>
+
+</body>
+</html>
